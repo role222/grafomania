@@ -1,6 +1,7 @@
 #include <fstream>
 #include <iostream>
-#include "clases.h"
+#include "exp_clases.h"
 
+lol::lol(void){}
 lol::~lol(void) {}
 
