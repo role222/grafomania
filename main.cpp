@@ -1,5 +1,5 @@
 #include <iostream>
-#include "clases.h"
+#include "clases/exp_clases.h"
 lol ll;
 #include <vector>
 #include <string>
@@ -7,13 +7,6 @@ lol ll;
 
 int main(int argc, char *argv[]){
     std::ifstream graf("graf_points_and_roads");
-    //ll.mega_sosel(1);
-    std::string llll;
-    while(getline(graf, llll)) {
-        int c = 0;
-        for(int i = 0; i < llll.size(); i++)    if(llll[i] == ' ') c++;
-        std::cout << c << std::endl;
-    }
-
+    std::cout << "lol" << std::endl;
     graf.close();
 }

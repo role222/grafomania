@@ -1,26 +1,28 @@
-.PHONY : clean all
+.PHONY: clean all
 
-TARGET = lol
-SOURCES = main.cpp clases.cpp
-HEADERS = clases.h
+TARGET = graf
 
+MAIN_SRC = main.cpp
+CLASES_SRCS = clases/exp_clases.cpp
+SOURCES = $(MAIN_SRC) $(CLASES_SRCS)
 OBJECTS = $(SOURCES:.cpp=.o)
-
-# Отдельный список библиотек
+HEADERS = $(CLASES_SRCS:.cpp=.h)
+CC = gcc
+CFLAGS = -Iclases
 LDLIBS = -lm -lstdc++
 
-all : $(TARGET)
+all: $(TARGET)
 
-%.o : %.cpp
-	gcc -c $< -o $@
+%.o: %.cpp $(HEADERS)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-$(TARGET) : $(OBJECTS)
-	gcc -o $@ $^ $(LDLIBS)
+$(TARGET): $(OBJECTS)
+	$(CC) $^ -o $@ $(LDLIBS)
 
-clean :
+clean:
 	rm -f $(TARGET) $(OBJECTS) dependencies
 
-dependencies : $(SOURCES) $(HEADERS)
-	gcc -MM $(SOURCES) >$@
+dependencies: $(SOURCES) $(HEADERS)
+	$(CC) -MM $(CFLAGS) $(SOURCES) > $@
 
 -include dependencies
