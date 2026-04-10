@@ -4,20 +4,23 @@ TARGET = lol
 SOURCES = main.cpp clases.cpp
 HEADERS = clases.h
 
-OBJECTS = main.o clases.o
+OBJECTS = $(SOURCES:.cpp=.o)
+
+# Отдельный список библиотек
+LDLIBS = -lm -lstdc++
 
 all : $(TARGET)
 
-%.o : %.c
-	g++ -c $<
+%.o : %.cpp
+	gcc -c $< -o $@
 
 $(TARGET) : $(OBJECTS)
-	g++ -o $@ $^ -lm
+	gcc -o $@ $^ $(LDLIBS)
 
 clean :
 	rm -f $(TARGET) $(OBJECTS) dependencies
 
 dependencies : $(SOURCES) $(HEADERS)
-	g++ -MM $(SOURCES) >$@
+	gcc -MM $(SOURCES) >$@
 
 -include dependencies
