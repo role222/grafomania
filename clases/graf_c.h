@@ -1,14 +1,14 @@
 #ifndef CLASES_H
 #define CLASES_H
 
-class lol{
+class graf{
 
 public:
     // must be
-    lol(void) ;
-    lol(const lol &other) ;
-    virtual ~lol(void) ;
-    const lol & operator = ( const lol &other ) ;
+    graf(void) ;
+    graf(const graf &other) ;
+    virtual ~graf(void) ;
+    const graf & operator = ( const graf &other ) ;
     // other
 
 

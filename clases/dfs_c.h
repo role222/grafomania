@@ -1,14 +1,14 @@
 #ifndef CLASES_H
 #define CLASES_H
 
-class lol{
+class dfs{
 
 public:
     // must be
-    lol(void) ;
-    lol(const lol &other) ;
-    virtual ~lol(void) ;
-    const lol & operator = ( const lol &other ) ;
+    dfs(void) ;
+    dfs(const dfs &other) ;
+    virtual ~dfs(void) ;
+    const dfs & operator = ( const dfs &other ) ;
     // other
 
 

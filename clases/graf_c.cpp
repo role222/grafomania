@@ -1,6 +1,6 @@
 #include <fstream>
 #include <iostream>
-#include "clases.h"
+#include "graf_c.h"
 
-lol::~lol(void) {}
+graf::~graf(void) {}
 

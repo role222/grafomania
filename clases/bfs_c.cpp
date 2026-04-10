@@ -1,6 +1,6 @@
 #include <fstream>
 #include <iostream>
-#include "clases.h"
+#include "bfs_c.h"
 
-lol::~lol(void) {}
+bfs::~bfs(void) {}
 

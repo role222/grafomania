@@ -1,6 +1,6 @@
 #include <fstream>
 #include <iostream>
-#include "clases.h"
+#include "dfs_c.h"
 
-lol::~lol(void) {}
+dfs::~dfs(void) {}
 
