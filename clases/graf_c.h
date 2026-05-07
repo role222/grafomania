@@ -1,16 +1,16 @@
 #ifndef GRAF_H
 #define GRAF_H
 
-class graf{
+class grafOriented{
 
 public:
     // must be
-    graf(void) ;
-    graf(const graf &other) ;
-    virtual ~graf(void) ;
-    const graf & operator = ( const graf &other ) ;
+    grafOriented(void) ;
+    grafOriented(const grafOriented &other) ;
+    virtual ~grafOriented(void) ;
+    const grafOriented & operator = ( const grafOriented &other ) ;
     // other
-
+    
 
 private:
 
