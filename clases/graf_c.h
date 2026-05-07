@@ -1,5 +1,5 @@
-#ifndef CLASES_H
-#define CLASES_H
+#ifndef GRAF_H
+#define GRAF_H
 
 class graf{
 

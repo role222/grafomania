@@ -1,5 +1,5 @@
-#ifndef CLASES_H
-#define CLASES_H
+#ifndef BFS_H
+#define BFS_H
 
 class bfs{
 

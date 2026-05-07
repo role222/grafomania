@@ -1,5 +1,5 @@
-#ifndef CLASES_H
-#define CLASES_H
+#ifndef ECLASES_H
+#define ECLASES_H
 
 class lol{
 
