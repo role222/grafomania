@@ -17,9 +17,9 @@ public:
     // other
 
     void print() const;
-    bool existEdge(const VTYPE& a, const VTYPE& b, bool overwrite = 0) const ;
-    bool addEdge( const VTYPE &a, const VTYPE &b, double w = 1, bool overwrite = 0 );
-
+    bool existEdge(const VTYPE& a, const VTYPE& b ) const ;
+    bool addEdge( const VTYPE &a, const VTYPE &b, double w = 1, bool overwrite = false ) ;
+    bool removeEdge( const VTYPE &a, const VTYPE &b) ;
     
 
 private:

@@ -5,15 +5,15 @@
 
 #include "graf_c.h"
 
-grafOriented::grafOriented(void) {}
-grafOriented::~grafOriented(void) {}
+grafOriented::grafOriented( void ) {}
+grafOriented::~grafOriented( void ) {}
 
 void grafOriented::print() const {
     std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.begin() ;
     while (itr != roads.end()){
-        std::cout << (*itr).first << " : " ;
-        std::list<VTYPE>::const_iterator itl = (*itr).second.begin() ;
-        while (itl != (*itr).second.end()) {
+        std::cout << ( *itr ).first << " : " ;
+        std::list< VTYPE >::const_iterator itl = ( *itr ).second.begin() ;
+        while ( itl != ( *itr ).second.end() ) {
             std::cout << *itl << " " ;
             itl++ ;
         }
@@ -22,15 +22,35 @@ void grafOriented::print() const {
     }
 }
 
-bool grafOriented::existEdge( const VTYPE& a, const VTYPE& b, bool overwrite) const {
-    std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.find(a) ;
-    if ( itr == roads.end() ) {
-        std::map< std::pair< VTYPE, VTYPE >, double >::const_iterator itw = weights.find(std::make_pair(a, b)) ;
-        if( itw != weights.end() && overwrite ) weights.erase(std::make_pair(a, b));
-        return 0 ;
+bool grafOriented::existEdge( const VTYPE& a, const VTYPE& b ) const {
+    std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.find( a ) ;
+    if ( itr == roads.end() ) return false ;
+    for ( std::list<VTYPE>::const_iterator itl = ( *itr ).second.begin() ; itl != ( *itr ).second.end() ; itl++ ) {
+        if ( *itl == b ) return true ;
     }
+    return false ;
 }
 
-bool grafOriented::addEdge( const VTYPE& a, const VTYPE& b, double w, bool overwrite) {
+bool grafOriented::addEdge( const VTYPE& a, const VTYPE& b, double w, bool overwrite ) {
+    std::list< VTYPE >& lst = roads[ a ] ;
+    if( grafOriented::existEdge( a, b ) ) { if( overwrite ) weights[ std::make_pair( a, b ) ] = w ; return false ; } ;
+    lst.push_back( b ) ;
+    weights[ std::make_pair( a, b ) ] = w ;
+    return true ;
+}
 
+bool grafOriented::removeEdge( const VTYPE& a, const VTYPE& b ) {
+    weights.erase( std::make_pair( a, b ) ) ;
+
+    if ( !grafOriented::existEdge( a, b ) ) return false ;
+
+    std::map< VTYPE, std::list< VTYPE > >::iterator itr = roads.find(a) ;
+    std::list< VTYPE >& lst = ( *itr ).second;
+    for ( std::list< VTYPE >::iterator itl = lst.begin() ; itl != lst.end() ; itl++ ) {
+        if ( *itl == b ) {
+            lst.erase( itl ) ;
+            return true;
+        }
+    }
+    return false ;
 }
