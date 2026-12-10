@@ -1,28 +1,25 @@
-.PHONY: clean all
+BUILD_DIR := ./build
+SRC_DIR := ./src
 
-TARGET = graf
+SRC_FILES = $(wildcard $(SRC_DIR)/*.cpp)
+HEADERS_FILES = $(wildcard $(SRC_DIR)/*h)
+OBJ_FILES := $(shell echo $(SRC_FILES) | sed "s|$(SRC_DIR)/|$(BUILD_DIR)/|g" | sed "s|\.cpp|.o|g")
+PROGRAM_FILE = prog
 
-MAIN_SRC = main.cpp
-CLASES_SRCS = clases/exp_clases.cpp clases/graf_c.cpp
-SOURCES = $(MAIN_SRC) $(CLASES_SRCS)
-OBJECTS = $(SOURCES:.cpp=.o)
-HEADERS = $(CLASES_SRCS:.cpp=.h)
-CC = gcc
-CFLAGS = -Iclases
-LDLIBS = -lm -lstdc++
+.PHONY: build clean test
 
-all: $(TARGET)
-
-%.o: %.cpp $(HEADERS)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(TARGET): $(OBJECTS)
-	$(CC) $^ -o $@ $(LDLIBS)
-
+rebuild: clean build
+build: $(OBJ_FILES) $(HEADERS_FILES)
+	mkdir -p $(BUILD_DIR)
+	gcc $(OBJ_FILES) -o $(PROGRAM_FILE) -lstdc++
 clean:
-	rm -f $(TARGET) $(OBJECTS) dependencies
+	rm -rf $(BUILD_DIR) $(PROGRAM_FILE)
 
-dependencies: $(SOURCES) $(HEADERS)
-	$(CC) -MM $(CFLAGS) $(SOURCES) > $@
 
--include dependencies
+OBJ_FILES:
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+	mkdir -p $(BUILD_DIR)
+	gcc -c $< -o $@
+
+test: $(OBJ_FILES)
+	@echo $(OBJ_FILES)
