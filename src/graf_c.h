@@ -3,11 +3,12 @@
 
 #include <map>
 #include <list>
+#include <string>
 
 class grafOriented{
 
 public:
-    using VTYPE = int ;
+    using VTYPE = std::string ;
 
     // must be
     grafOriented( void ) ;
@@ -16,7 +17,8 @@ public:
     const grafOriented & operator = ( const grafOriented &other ) ;
     // other
 
-    void print() const;
+    void print_points() const;
+    void print_roads() const;
     bool existEdge(const VTYPE& a, const VTYPE& b ) const ;
     bool addEdge( const VTYPE &a, const VTYPE &b, double w = 1, bool overwrite = false ) ;
     bool removeEdge( const VTYPE &a, const VTYPE &b) ;

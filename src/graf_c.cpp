@@ -8,7 +8,7 @@
 grafOriented::grafOriented( void ) {}
 grafOriented::~grafOriented( void ) {}
 
-void grafOriented::print() const {
+void grafOriented::print_points() const {
     std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.begin() ;
     while (itr != roads.end()){
         std::cout << ( *itr ).first << " : " ;
@@ -18,6 +18,18 @@ void grafOriented::print() const {
             itl++ ;
         }
         std::cout << std::endl ;
+        itr++ ;
+    }
+}
+
+void grafOriented::print_roads() const {
+    std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.begin() ;
+    while (itr != roads.end()){
+        std::list< VTYPE >::const_iterator itl = ( *itr ).second.begin() ;
+        while ( itl != ( *itr ).second.end() ) {
+            std::cout << ( *itr ).first << " " << *itl << " : " << weights.at( std::make_pair( ( *itr ).first, *itl ) )  << std::endl ;
+            itl++ ;
+        }
         itr++ ;
     }
 }

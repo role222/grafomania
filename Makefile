@@ -5,20 +5,26 @@ SRC_FILES := $(wildcard $(SRC_DIR)/*.cpp)
 HEADERS_FILES := $(wildcard $(SRC_DIR)/*h)
 OBJ_FILES := $(SRC_FILES:$(SRC_DIR)/%.cpp=$(BUILD_DIR)/%.o)
 PROGRAM_FILE := prog
+CC = gcc
+CFLAGS = -Iclases
+LDLIBS = -lm -lstdc++
 
-.PHONY: build clean test
+.PHONY: all clean
 
-rebuild: clean build
-build: $(OBJ_FILES) $(HEADERS_FILES)
+rebuild: clean all
+
+all: $(PROGRAM_FILE)
+
+$(PROGRAM_FILE): $(OBJ_FILES) $(HEADERS_FILES)
 	mkdir -p $(BUILD_DIR)
-	gcc $(OBJ_FILES) -o $(PROGRAM_FILE) -lstdc++
+	$(CC) $(OBJ_FILES) -o $(PROGRAM_FILE) $(LDLIBS)
 clean:
 	rm -rf $(BUILD_DIR) $(PROGRAM_FILE)
 
-
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp
+$(BUILD_DIR)/main.o: $(SRC_DIR)/main.cpp $(HEADERS_FILES)
 	mkdir -p $(BUILD_DIR)
-	gcc -c $< -o $@
+	$(CC) $(CFLAGS) -c $(SRC_DIR)/main.cpp -o $(BUILD_DIR)/main.o
 
-test: $(OBJ_FILES)
-	@echo $(OBJ_FILES)
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp $(SRC_DIR)/%.h
+	mkdir -p $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
