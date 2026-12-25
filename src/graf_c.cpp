@@ -43,6 +43,12 @@ bool grafOriented::existEdge( const VTYPE& a, const VTYPE& b ) const {
     return false ;
 }
 
+bool grafOriented::existPoint( const VTYPE& point ) const {
+    std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.find( point ) ;
+    if ( itr == roads.end() ) return false ;
+    return  true ;
+}
+
 bool grafOriented::addEdge( const VTYPE& a, const VTYPE& b, double w, bool overwrite ) {
     std::list< VTYPE >& lst = roads[ a ] ;
     if( grafOriented::existEdge( a, b ) ) { if( overwrite ) weights[ std::make_pair( a, b ) ] = w ; return false ; } ;
@@ -65,4 +71,19 @@ bool grafOriented::removeEdge( const VTYPE& a, const VTYPE& b ) {
         }
     }
     return false ;
+}
+
+std::list< grafOriented::VTYPE > grafOriented::neighbors( const VTYPE& point ) const {
+
+    std::list< grafOriented::VTYPE > points ;
+
+    if( grafOriented::existPoint( point ) ) return points ;
+    
+    std::list< VTYPE >::const_iterator itl = roads.at( point ).begin() ;
+    while ( itl != roads.at( point ).end() ) {
+        points.push_back( *itl ) ;
+        itl++ ;
+    }
+
+    return points ;
 }

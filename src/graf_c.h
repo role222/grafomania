@@ -20,9 +20,12 @@ public:
     void print_points() const;
     void print_roads() const;
     bool existEdge(const VTYPE& a, const VTYPE& b ) const ;
+    bool existPoint( const VTYPE& point ) const ;
     bool addEdge( const VTYPE &a, const VTYPE &b, double w = 1, bool overwrite = false ) ;
-    bool removeEdge( const VTYPE &a, const VTYPE &b) ;
+    bool removeEdge( const VTYPE& a, const VTYPE& b) ;
     
+    std::list< VTYPE > neighbors( const VTYPE& point ) const ;
+    double getWeight( const VTYPE& a, const VTYPE& b) const ;
 
 private:
     std::map< VTYPE, std::list< VTYPE > > roads;

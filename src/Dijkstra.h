@@ -1,0 +1,25 @@
+#ifndef DIJKSTRA_H
+#define DIJKSTRA_H
+
+#include <numeric>
+
+#include "graf_c.h"
+
+class Dijkstra_data {
+    public:
+    using DTYPE = grafOriented::VTYPE ;
+
+    Dijkstra_data( void ) ;
+    Dijkstra_data( const Dijkstra_data &other ) ;
+    ~Dijkstra_data( void ) ;
+    const Dijkstra_data & operator = ( const Dijkstra_data &other ) ;
+
+    DTYPE point ;
+    bool flag = 0 ;
+    std::list < DTYPE > path ;
+    double weight = std::numeric_limits< double >::infinity() ;
+} ;
+
+std::list< Dijkstra_data > Dijkstra( grafOriented::VTYPE, const grafOriented* graf ) ;
+
+#endif // DIJKSTRA_H
