@@ -4,7 +4,7 @@
 #include <list>
 #include <limits>
 
-#include "graf_c.h"
+#include "graf_oriented.h"
 
 grafOriented::grafOriented( void ) {}
 grafOriented::~grafOriented( void ) {}

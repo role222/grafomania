@@ -1,5 +1,5 @@
-#ifndef GRAF_H
-#define GRAF_H
+#ifndef GRAF_ORIENTED_H
+#define GRAF_ORIENTED_H
 
 #include <map>
 #include <list>
@@ -33,4 +33,4 @@ private:
     std::map< std::pair< VTYPE, VTYPE >, double > weights ;
 } ;
 
-#endif // CLASES_H
+#endif // GRAF_ORIENTED_H

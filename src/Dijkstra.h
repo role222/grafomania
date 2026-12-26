@@ -3,11 +3,11 @@
 
 #include <limits>
 
-#include "graf_c.h"
+#include "graf_unoriented.h"
 
 class Dijkstra_data {
     public:
-    using DTYPE = grafOriented::VTYPE ;
+    using DTYPE = grafUnOriented::VTYPE ;
 
     Dijkstra_data( void ) ;
     Dijkstra_data( const Dijkstra_data &other ) ;
