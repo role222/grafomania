@@ -1,7 +1,7 @@
 #ifndef DIJKSTRA_H
 #define DIJKSTRA_H
 
-#include <numeric>
+#include <limits>
 
 #include "graf_c.h"
 

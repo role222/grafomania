@@ -2,6 +2,7 @@
 #include <iostream>
 #include <map>
 #include <list>
+#include <limits>
 
 #include "graf_c.h"
 
@@ -75,9 +76,9 @@ bool grafOriented::removeEdge( const VTYPE& a, const VTYPE& b ) {
 
 std::list< grafOriented::VTYPE > grafOriented::neighbors( const VTYPE& point ) const {
 
-    std::list< grafOriented::VTYPE > points ;
+    std::list< VTYPE > points ;
 
-    if( grafOriented::existPoint( point ) ) return points ;
+    if( !grafOriented::existPoint( point ) ) return points ;
     
     std::list< VTYPE >::const_iterator itl = roads.at( point ).begin() ;
     while ( itl != roads.at( point ).end() ) {
@@ -86,4 +87,10 @@ std::list< grafOriented::VTYPE > grafOriented::neighbors( const VTYPE& point ) c
     }
 
     return points ;
+}
+
+double grafOriented::getWeight( const VTYPE& a, const VTYPE& b) const {
+    std::map< std::pair< VTYPE, VTYPE >, double >::const_iterator itw = weights.find( std::make_pair( a, b ) ) ;
+    if ( itw == weights.end() ) return std::numeric_limits< double >::infinity() ;
+    return ( *itw ).second ;
 }
