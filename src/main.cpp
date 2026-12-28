@@ -1,22 +1,22 @@
 #include <iostream>
 #include <string>
 
+#include <list>
 #include "graf_unoriented.h"
-
-grafUnOriented graf ;
+#include "Dijkstra.h"
 
 int main( int argc, char** argv ){
-    graf.addEdge( "A", "B" );
-    graf.addEdge( "A", "L" );
-    graf.addEdge( "A", "H" );
-    graf.removeEdge( "A", "A" ) ;
+    grafUnOriented graf ;
+    graf.addEdge( "A", "B" ) ;
+    Dijkstra_data data ;
+    std::list< Dijkstra_data > data_list ;
+    data_list = Dijkstra( "A", &graf ) ;
 
-    std::list< grafOriented::VTYPE > neighbors = graf.neighbors( "A" ) ;
-    std::list< grafOriented::VTYPE >::const_iterator itn = neighbors.begin() ;
-
-    while( itn != neighbors.end() ) {
-        std::cout << *itn << " " ;
-        itn++;
+    std::list< Dijkstra_data >::const_iterator itd = data_list.begin() ;
+    while( itd != data_list.end() ) {
+        data = *itd ;
+        std::cout << data.point << "  " << data.flag << "  " << data.weight ;
+        itd++ ;
     }
     std::cout << std::endl ;
 }
