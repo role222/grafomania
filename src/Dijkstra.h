@@ -3,24 +3,23 @@
 
 #include <limits>
 #include <list>
-
+#include <map>
 #include "graf_unoriented.h"
 
 class Dijkstra_data {
     public:
-    using DTYPE = grafUnOriented::VTYPE ;
+    using VTYPE = grafUnOriented::VTYPE ;
 
     Dijkstra_data( void ) ;
     Dijkstra_data( const Dijkstra_data &other ) ;
     ~Dijkstra_data( void ) ;
     const Dijkstra_data & operator = ( const Dijkstra_data &other ) ;
 
-    DTYPE point ;
     bool flag = 0 ;
-    std::list < DTYPE > path ;
+    std::list< VTYPE > path ;
     double weight = std::numeric_limits< double >::infinity() ;
 } ;
 
-std::list< Dijkstra_data > Dijkstra( grafOriented::VTYPE, const grafOriented* graf ) ;
+std::map< grafUnOriented::VTYPE, Dijkstra_data > Dijkstra( grafUnOriented::VTYPE point, grafUnOriented* graf ) ;
 
 #endif // DIJKSTRA_H

@@ -1,23 +1,23 @@
 #include <iostream>
 #include <string>
 
+#include <list>
 #include "graf_unoriented.h"
-
-grafUnOriented graf ;
+#include "Dijkstra.h"
 
 int main( int argc, char** argv ){
-    std::cout << graf.addEdge( "A", "B", 100 ) ;
-    std::cout << graf.addEdge( "A", "L" ) ;
-    std::cout << graf.addEdge( "A", "H" ) ;
-    std::cout << graf.addEdge( "A", "A" ) ;
-    std::cout << graf.addEdge( "A", "A" ) ;
-    std::cout << graf.removeEdge( "A", "A" ) << std::endl ;
+    grafUnOriented graf ;
+    graf.addEdge( "A", "B", 15 ) ;
+    graf.addEdge( "A", "C", 10 ) ;
+    graf.addEdge( "A", "A", -3 ) ;
+    Dijkstra_data data ;
+    std::map< Dijkstra_data::VTYPE, Dijkstra_data > data_list ;
+    data_list = Dijkstra( "A", &graf ) ;
 
-    std::list< grafOriented::VTYPE > neighbors = graf.neighbors( "A" ) ;
-    std::list< grafOriented::VTYPE >::const_iterator itn = neighbors.begin() ;
-
-    while( itn != neighbors.end() ) {
-        std::cout << *itn << "  " << graf.getWeight( "A", *itn ) << std::endl ;
-        itn++;
+    std::map< Dijkstra_data::VTYPE, Dijkstra_data >::const_iterator itd = data_list.begin() ;
+    while( itd != data_list.end() ) {
+        data = ( *itd ).second;
+        std::cout << ( *itd ).first << "  " << data.flag << "  " << data.weight << std::endl ;
+        itd++ ;
     }
 }
