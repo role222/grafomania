@@ -6,10 +6,12 @@
 grafUnOriented graf ;
 
 int main( int argc, char** argv ){
-    graf.addEdge( "A", "B" );
-    graf.addEdge( "A", "L" );
-    graf.addEdge( "A", "H" );
-    graf.removeEdge( "A", "A" ) ;
+    std::cout << graf.addEdge( "A", "B" ) ;
+    std::cout << graf.addEdge( "A", "L" ) ;
+    std::cout << graf.addEdge( "A", "H" ) ;
+    std::cout << graf.addEdge( "A", "A" ) ;
+    std::cout << graf.addEdge( "A", "A" ) ;
+    std::cout << graf.removeEdge( "A", "A" ) << std::endl ;
 
     std::list< grafOriented::VTYPE > neighbors = graf.neighbors( "A" ) ;
     std::list< grafOriented::VTYPE >::const_iterator itn = neighbors.begin() ;

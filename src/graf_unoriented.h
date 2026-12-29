@@ -9,7 +9,7 @@ public:
 
     grafUnOriented();
     grafUnOriented( const grafUnOriented& other ) ;
-    grafUnOriented & operator = ( const grafUnOriented &other ) ;
+    const grafUnOriented & operator = ( const grafUnOriented &other ) ;
     virtual ~grafUnOriented() ;
 
     virtual bool addEdge( const VTYPE &a, const VTYPE &b, double w = 1, bool overwrite = false ) ;

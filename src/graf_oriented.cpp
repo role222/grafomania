@@ -9,6 +9,19 @@
 grafOriented::grafOriented( void ) {}
 grafOriented::~grafOriented( void ) {}
 
+grafOriented::grafOriented( const grafOriented &other ) {
+    roads = other.roads ;
+    weights = other.weights ;
+}
+
+const grafOriented & grafOriented::operator= ( const grafOriented &other ) {
+    if( this != &other ) {
+        roads = other.roads ;
+        weights = other.weights ;
+    }
+    return *this;
+}
+
 void grafOriented::print_points() const {
     std::map< VTYPE, std::list< VTYPE > >::const_iterator itr = roads.begin() ;
     while (itr != roads.end()){

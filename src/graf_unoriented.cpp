@@ -3,6 +3,15 @@
 grafUnOriented::grafUnOriented() : grafOriented() {}
 grafUnOriented::~grafUnOriented() {}
 
+grafUnOriented::grafUnOriented( const grafUnOriented &other ) : grafOriented( other )  {}
+
+const grafUnOriented & grafUnOriented::operator= ( const grafUnOriented& other ) {
+    if (this != &other) {
+        grafOriented::operator = ( other ) ;
+    }
+    return *this ;
+}
+
 bool grafUnOriented::addEdge( const VTYPE &a, const VTYPE &b, double w, bool overwrite ) {
     bool ae1 = grafOriented::addEdge( a, b, w, overwrite ) ;
     bool ae2 = grafOriented::addEdge( b, a, w, overwrite ) ;
