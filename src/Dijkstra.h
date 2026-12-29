@@ -2,6 +2,7 @@
 #define DIJKSTRA_H
 
 #include <limits>
+#include <list>
 
 #include "graf_unoriented.h"
 
